@@ -1,0 +1,60 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqs1udvibmni7"]
+
+[ext_resource type="Script" uid="uid://651p52pc7sv1" path="res://scripts/MenuPrincipale.cs" id="1_q6s64"]
+[ext_resource type="FontFile" uid="uid://cwd1tkm36irny" path="res://assets/pixel_font.ttf" id="1_xgc4q"]
+
+[node name="Menu_Principale" type="Node2D"]
+script = ExtResource("1_q6s64")
+
+[node name="Jouer" type="Button" parent="."]
+offset_left = 410.0
+offset_top = 215.0
+offset_right = 745.0
+offset_bottom = 323.0
+theme_override_fonts/font = ExtResource("1_xgc4q")
+text = "Jouer"
+text_overrun_behavior = 2
+
+[node name="Titre" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 288.0
+offset_top = -1.0
+offset_right = 882.0
+offset_bottom = 169.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_xgc4q")
+theme_override_font_sizes/font_size = 50
+text = "PONG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Facile" type="Button" parent="."]
+offset_left = 293.0
+offset_top = 413.0
+offset_right = 448.0
+offset_bottom = 480.0
+theme_override_fonts/font = ExtResource("1_xgc4q")
+text = "Facile"
+
+[node name="Moyen" type="Button" parent="."]
+offset_left = 500.0
+offset_top = 413.0
+offset_right = 645.0
+offset_bottom = 478.0
+theme_override_fonts/font = ExtResource("1_xgc4q")
+text = "Moyen"
+
+[node name="Difficile" type="Button" parent="."]
+offset_left = 704.0
+offset_top = 416.0
+offset_right = 856.0
+offset_bottom = 480.0
+theme_override_fonts/font = ExtResource("1_xgc4q")
+text = "Difficile"
+
+[connection signal="pressed" from="Jouer" to="." method="_on_jouer_pressed"]
+[connection signal="pressed" from="Facile" to="." method="_on_facile_pressed"]
+[connection signal="pressed" from="Moyen" to="." method="_on_moyen_pressed"]
+[connection signal="pressed" from="Difficile" to="." method="_on_difficile_pressed"]

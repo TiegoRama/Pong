@@ -54,7 +54,47 @@ offset_bottom = 480.0
 theme_override_fonts/font = ExtResource("1_xgc4q")
 text = "Difficile"
 
+[node name="Plus" type="Button" parent="."]
+offset_left = 94.0
+offset_top = 190.0
+offset_right = 163.0
+offset_bottom = 246.0
+theme_override_fonts/font = ExtResource("1_xgc4q")
+theme_override_font_sizes/font_size = 28
+text = "+"
+
+[node name="moins" type="Button" parent="."]
+offset_left = 94.0
+offset_top = 325.0
+offset_right = 163.0
+offset_bottom = 381.0
+theme_override_fonts/font = ExtResource("1_xgc4q")
+theme_override_font_sizes/font_size = 28
+text = "-"
+
+[node name="Score" type="Label" parent="."]
+offset_left = 102.0
+offset_top = 271.0
+offset_right = 159.0
+offset_bottom = 309.0
+theme_override_fonts/font = ExtResource("1_xgc4q")
+theme_override_font_sizes/font_size = 28
+text = "3"
+horizontal_alignment = 1
+
+[node name="CheckButton" type="CheckButton" parent="."]
+offset_left = 863.0
+offset_top = 242.0
+offset_right = 996.0
+offset_bottom = 309.0
+theme_override_fonts/font = ExtResource("1_xgc4q")
+text = "Vidéo"
+alignment = 1
+
 [connection signal="pressed" from="Jouer" to="." method="_on_jouer_pressed"]
 [connection signal="pressed" from="Facile" to="." method="_on_facile_pressed"]
 [connection signal="pressed" from="Moyen" to="." method="_on_moyen_pressed"]
 [connection signal="pressed" from="Difficile" to="." method="_on_difficile_pressed"]
+[connection signal="pressed" from="Plus" to="." method="_on_plus_pressed"]
+[connection signal="pressed" from="moins" to="." method="_on_moins_pressed"]
+[connection signal="pressed" from="CheckButton" to="." method="_on_check_button_pressed"]

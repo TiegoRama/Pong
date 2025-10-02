@@ -21,7 +21,7 @@ size = Vector2(1152, 10)
 size = Vector2(1152, 5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
-size = Vector2(10, 648)
+size = Vector2(10, 651)
 
 [node name="Main" type="Sprite2D"]
 texture_filter = 1
@@ -113,7 +113,7 @@ shape = SubResource("RectangleShape2D_tipki")
 position = Vector2(1162, -1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreRight"]
-position = Vector2(-5, 324)
+position = Vector2(-5, 324.5)
 shape = SubResource("RectangleShape2D_tipki")
 
 [node name="Hud" type="CanvasLayer" parent="."]
@@ -139,6 +139,15 @@ theme_override_font_sizes/font_size = 50
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Hud"]
+offset_left = 160.0
+offset_top = 142.0
+offset_right = 1043.0
+offset_bottom = 501.0
+theme_override_fonts/font = ExtResource("2_sugp2")
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
 
 [node name="BallTimer" type="Timer" parent="."]
 one_shot = true

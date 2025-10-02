@@ -2,11 +2,13 @@ using Godot;
 
 public partial class MenuPrincipale : Node2D
 {
-    // Plus besoin de stocker le CPU ici!
     private void _on_jouer_pressed()
     {
-        // Changer vers la scène de jeu
+        GameSettings.score[0] = 0;
+        GameSettings.score[1] = 0;
         GetTree().ChangeSceneToFile("res://scenes/main.tscn");
+
+
     }
     private void _on_facile_pressed()
     {
@@ -14,9 +16,9 @@ public partial class MenuPrincipale : Node2D
         GameSettings.CpuSpeed = 0.5f;
         GameSettings.CpuDeadZone = 30;
         GameSettings.Difficulty = "FACILE";
-        
+
         GD.Print("🟢 Difficulté : FACILE");
-        
+
 
     }
 
@@ -28,13 +30,36 @@ public partial class MenuPrincipale : Node2D
 
         GD.Print("🟡 Difficulté : MOYEN");
     }
-    
+
     private void _on_difficile_pressed()
     {
         GameSettings.CpuSpeed = 1.2f;
         GameSettings.CpuDeadZone = 5;
         GameSettings.Difficulty = "DIFFICILE";
-        
+
         GD.Print("🔴 Difficulté : DIFFICILE");
     }
+
+    private void _on_plus_pressed()
+    {
+        GameSettings.WinningScore++;
+        GetNode<Label>("Score").Text = GameSettings.WinningScore.ToString();
+    }
+    private void _on_moins_pressed()
+    {
+        if (GameSettings.WinningScore > 1)
+        {
+            GameSettings.WinningScore--;
+            GetNode<Label>("Score").Text = GameSettings.WinningScore.ToString();
+        }
+    }
+
+
+    private void _on_check_button_pressed()
+    {
+       GameSettings.video = !GameSettings.video;
+       GD.Print("Video: " + GameSettings.video);
+       
+    }
+
 }
